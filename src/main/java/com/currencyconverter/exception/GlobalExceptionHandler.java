@@ -31,7 +31,7 @@ public class GlobalExceptionHandler {
      * @return HTTP 400 Bad Request with a map of offending field names and messages
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity> handleValidationErrors(MethodArgumentNotValidException ex) {
+    public ResponseEntity<Map<String, Object>> handleValidationErrors(MethodArgumentNotValidException ex) {
         // LinkedHashMap preserves the order in which field errors are collected
         Map<String, String> fieldErrors = new LinkedHashMap<>();
 
@@ -59,7 +59,7 @@ public class GlobalExceptionHandler {
      * @return HTTP 400 Bad Request with the exception message in JSON
      */
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity> handleIllegalArgument(IllegalArgumentException ex) {
+    public ResponseEntity<Map<String, Object> handleIllegalArgument(IllegalArgumentException ex) {
         log.warn("Bad request error: {}", ex.getMessage());
 
         // Build a structured 400 Bad Request JSON response
