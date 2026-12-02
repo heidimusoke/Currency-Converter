@@ -59,7 +59,7 @@ public class GlobalExceptionHandler {
      * @return HTTP 400 Bad Request with the exception message in JSON
      */
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, Object> handleIllegalArgument(IllegalArgumentException ex) {
+    public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
         log.warn("Bad request error: {}", ex.getMessage());
 
         // Build a structured 400 Bad Request JSON response
