@@ -54,13 +54,9 @@ public class CurrencyConversionController {
         BigDecimal convertedAmount = currencyConverterService.convert(request.amount(), rate);
         
         // Step 3: Normalize the currency codes and build the response object and return it with an HTTP 200 OK status
-        ConversionResponse response = new ConversionResponse(
-                request.fromCurrency().trim().toUpperCase(),
-                request.toCurrency().trim().toUpperCase(),
-                request.amount(),
-                rate,
-                convertedAmount
-        );
+        normalizedFrom = request.fromCurrency().trim().toUpperCas();
+        normalizedTo = request.toCurrency().trim().toUpperCase();
+        ConversionResponse response = new ConversionResponse(normalizedFrom, normalizedTo,request.amount(),rate,convertedAmount);
       
         log.info("Conversion succeeded: {} {} -> {} {} (rate={})",request.amount(), normalizedFrom, convertedAmount, normalizedTo, rate);
         return ResponseEntity.ok(response);
